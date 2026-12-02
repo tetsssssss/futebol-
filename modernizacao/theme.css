@@ -109,3 +109,5 @@ input[type=range]{accent-color:var(--accent)}
 :root[data-theme=light] .cup-hero .eyebrow,:root[data-theme=light] .cup-hero p{color:var(--gold)}
 :root[data-theme=light] .cup-hero p{color:var(--muted)}
 .zoneprogress>div{border-color:var(--line)}.zoneprogress i{background:color-mix(in srgb,var(--accent-2) 22%,var(--surface))}
+.stat em{color:var(--muted)}
+.form-pill.L{background:#c62828;color:#fff}.form-pill.W{background:#1b7a3a;color:#fff}

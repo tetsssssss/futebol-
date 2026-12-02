@@ -13,12 +13,12 @@ export function scoreboard(m,teams,soTally){
 }
 const bar=(label,a,b,fmt=x=>x)=>{const t=(a+b)||1;return `<div class="pm-row"><span>${fmt(a)}</span><div class="pm-bar"><i style="width:${Math.round(100*a/t)}%"></i></div><span>${fmt(b)}</span><small>${label}</small></div>`};
 export function postmatch(box,m,teams){
- if(!m.finished){box.hidden=true;return}
- if(box.dataset.done===String(m.eventSequence))return;box.dataset.done=String(m.eventSequence);
+ const half=!m.finished&&m.pauseSuggested;if(!m.finished&&!half){box.hidden=true;box.dataset.done='';return}
+ const key=(half?'h':'f')+m.eventSequence;if(box.dataset.done===key)return;box.dataset.done=key;
  const goals=[0,1].map(i=>m.events.filter(e=>e.type==='goal'&&e.side===i).map(e=>`${esc(e.player||'')} ${e.minute}'`).join(' · ')||'—');
  const poss=[0,1].map(i=>Math.round(100*m.stats.possession[i]/(m.tick||1))),st=m.stats,r1=x=>Math.round(x*10)/10;
  box.hidden=false;
- box.innerHTML=`<h3>Fim de jogo · ${esc(teams[0].short||teams[0].name)} ${m.score[0]} × ${m.score[1]} ${esc(teams[1].short||teams[1].name)}</h3><div class="pm-goals"><p><b>${esc(teams[0].short||teams[0].name)}</b> ${goals[0]}</p><p><b>${esc(teams[1].short||teams[1].name)}</b> ${goals[1]}</p></div>${bar('Posse de bola',poss[0],poss[1],x=>x+'%')}${bar('Finalizações',st.shots[0],st.shots[1])}${bar('No gol',st.onTarget[0],st.onTarget[1])}${bar('Gols esperados (xG)',r1(st.xG[0]),r1(st.xG[1]),x=>x.toFixed(1))}${bar('Passes certos',st.completedPasses[0],st.completedPasses[1])}${bar('Faltas',st.fouls[0],st.fouls[1])}`;
+ box.innerHTML=`<h3>${half?'Intervalo':'Fim de jogo'} · ${esc(teams[0].short||teams[0].name)} ${m.score[0]} × ${m.score[1]} ${esc(teams[1].short||teams[1].name)}</h3><div class="pm-goals"><p><b>${esc(teams[0].short||teams[0].name)}</b> ${goals[0]}</p><p><b>${esc(teams[1].short||teams[1].name)}</b> ${goals[1]}</p></div>${bar('Posse de bola',poss[0],poss[1],x=>x+'%')}${bar('Finalizações',st.shots[0],st.shots[1])}${bar('No gol',st.onTarget[0],st.onTarget[1])}${bar('Gols esperados (xG)',r1(st.xG[0]),r1(st.xG[1]),x=>x.toFixed(1))}${bar('Passes certos',st.completedPasses[0],st.completedPasses[1])}${bar('Faltas',st.fouls[0],st.fouls[1])}`;
 }
 export function createHUD(container,m,teams,side,isRunning){const get=id=>container.querySelector('#'+id);let clipSignature='',eventId=-1,rosterSignature='',shootoutSeenAt=null;
  function shootoutView(){
