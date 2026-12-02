@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const e=[];p.on('pageerror',x=>e.push(x.message));await p.goto('http://127.0.0.1:4173/treinador/index.html');await p.waitForTimeout(700);await p.evaluate(()=>document.querySelector('[data-action=create-league]').click());await p.waitForTimeout(1000);await p.evaluate(()=>document.querySelector('[data-action=tab-elenco]').click());await p.waitForTimeout(500);
+const n=await p.evaluate(()=>document.querySelectorAll('.dutysel').length);await p.selectOption('.dutysel >> nth=0','attack');await p.waitForTimeout(400);
+await p.reload();await p.waitForTimeout(2000);await p.evaluate(()=>document.querySelector('[data-action=tab-elenco]').click());await p.waitForTimeout(400);
+const kept=await p.evaluate(()=>document.querySelector('.dutysel').value);
+await p.evaluate(()=>document.querySelector('[data-action=tab-calendario]').click());await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('.fixture.mine button').click());await p.waitForTimeout(1200);
+console.log('seletores',n,'mantido apos reload',kept,'| relato:',await p.evaluate(()=>[...document.querySelectorAll('#live-feed div')].map(d=>d.innerText).filter(t=>/função/.test(t))),e);await b.close()})()
