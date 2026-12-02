@@ -42,3 +42,70 @@ table.mini tr.z-relegation td:first-child{box-shadow:inset 3px 0 0 var(--danger)
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:980px){.central-grid{grid-template-columns:1fr}}
 @media(max-width:590px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:23px}.central-top{padding:14px}.btn.big{width:100%}.club-id h2{font-size:18px}.agenda .when{min-width:70px}}
+/* ---- v0.16b: tokens nas demais telas (calendário, elenco, partida, copa) ---- */
+:root{--hl:color-mix(in srgb,var(--accent) 16%,var(--surface));--hl-line:color-mix(in srgb,var(--accent) 55%,var(--line));--ink-soft:color-mix(in srgb,var(--text) 78%,var(--muted))}
+.panel,.stat{background:var(--surface)}
+.fixture{border-bottom-color:var(--line)}.fixture.mine,.mine,.standings tr.mine,.rank tr.mine,.grouptable tr.mine{background:var(--hl)}
+.fixture.mine{box-shadow:inset 3px 0 0 var(--accent)}
+.gamedate,.match-clock,.squaditem small,.squaditem span,.matchstats,.viewer-controls label,.pending,.filter,.shootout small{color:var(--muted)}
+.pill{background:color-mix(in srgb,var(--accent-2) 14%,var(--surface-2));color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent)}
+.round{background:var(--surface-2);border-color:var(--line);color:var(--text)}
+.round:hover{border-color:var(--accent)}
+.round.done{background:color-mix(in srgb,var(--ok) 24%,var(--surface));border-color:color-mix(in srgb,var(--ok) 60%,var(--line));color:var(--text)}
+.round.on,.round[aria-current=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.squaditem.starting{background:var(--hl);border-color:var(--hl-line)}
+.squaditem strong,.squaditem b{color:var(--text)}
+.choose{background:var(--surface-2);border-color:var(--line);color:var(--text)}.choose:hover{background:var(--hl);border-color:var(--accent)}.choose small{color:var(--muted)}
+.versus span{color:var(--accent-2)}
+.stadium .scoreline,.matchstats{background:var(--surface-2)}
+.matchstats span{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.scoreline strong,.ranklist strong{color:var(--text)}.scoreline span{color:var(--muted)}
+.feed div{border-bottom-color:var(--line)}.feed b,.status{color:var(--accent-2)}
+.live-event{background:var(--surface-2);border-left-color:var(--accent-2);color:var(--text)}
+.live-event[data-type=goal]{background:color-mix(in srgb,var(--ok) 20%,var(--surface));border-color:var(--ok)}
+.live-event[data-type=card],.live-event[data-type=foul]{background:color-mix(in srgb,var(--warn) 18%,var(--surface));border-color:var(--warn)}
+.shootout{background:var(--surface-2);border-color:var(--line)}
+.avatar{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+.tabs{background:var(--surface-2);border-color:var(--line)}
+.tabs button{color:var(--muted)}.tabs button.on,.tabs button[aria-pressed=true],.tabs .on{background:var(--accent);color:var(--accent-ink)}
+.standings tbody tr:hover{background:var(--surface-2)}
+.outcome>div,.tie-box{background:var(--surface-2);border-color:var(--line)}.slot+.slot{border-top-color:var(--line)}.slot.won{background:var(--hl)}.pens{background:var(--surface);color:var(--muted)}
+.timeline li{background:var(--surface-2);border-left-color:var(--line);color:var(--text)}.timeline li.ev-goal{background:color-mix(in srgb,var(--ok) 20%,var(--surface))}
+.stakes{background:color-mix(in srgb,var(--warn) 14%,var(--surface));color:var(--text);border-left-color:var(--warn)}
+.stepper li{color:var(--muted);border-color:var(--line)}.stepper span{background:var(--surface-2)}.stepper .done{color:var(--text);border-color:var(--ok)}
+.cup-hero,.ceremony{background:linear-gradient(135deg,color-mix(in srgb,var(--accent-2) 14%,var(--surface)),var(--surface));border-color:var(--line);color:var(--text)}
+.season-end{border-color:var(--ok)}.cmp i{background:var(--surface-2)}
+.portrait{background:var(--surface-2)}
+#pitch,#pitch3d{border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-color:var(--accent)}
+input[type=range]{accent-color:var(--accent)}
+.form i,.campaign i{color:#0b1a22}
+:root[data-theme=light] .crest{border-color:#0002}
+#save-status{color:var(--muted)}
+/* ---- v0.16b: HUD da partida (placar, pré-jogo, pós-jogo) ---- */
+.stadium .scoreline{padding:14px 16px 10px;text-align:center}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
+.sb-team{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.04em;min-width:0}.sb-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-team.right{justify-content:flex-end;flex-direction:row-reverse}
+.sb-team i{width:12px;height:30px;border-radius:4px;border:1px solid #fff5;flex:none}
+.sb-score{display:flex;align-items:center;gap:10px;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.sb-score b{min-width:1ch;text-align:center}.sb-score em{font-style:normal;color:var(--muted);font-size:28px}
+.stadium .match-clock{margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.08em}.sb-clock{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;font-size:14px}
+.prematch{margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
+.pm-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);font-weight:800;margin-bottom:10px}
+.pm-cards{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}.pm-vs{align-self:center;color:var(--muted);font-weight:800}
+.pm-card{display:grid;gap:8px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--club)}
+.pm-head{display:flex;align-items:center;gap:10px}.pm-meta{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.pm-meta b{color:var(--text)}
+.pm-form{display:flex;gap:4px;min-height:20px}
+.postmatch{margin:0 0 12px;padding:14px 16px;border:1px solid var(--hl-line);border-radius:var(--radius);background:var(--hl)}
+.postmatch h3{margin:0 0 10px;font-size:15px}.pm-goals p{margin:3px 0;font-size:12px;color:var(--muted)}.pm-goals b{color:var(--text)}
+.pm-row{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin-top:9px;font-size:12px;font-variant-numeric:tabular-nums}.pm-row>span:last-of-type{text-align:right}.pm-row>span:first-child{text-align:left}
+.pm-row small{grid-column:1/-1;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:-4px}
+.pm-bar{height:8px;border-radius:5px;background:color-mix(in srgb,var(--accent-2) 35%,var(--surface));overflow:hidden}.pm-bar i{display:block;height:100%;background:var(--accent);border-radius:5px 0 0 5px}
+@media(max-width:590px){.sb-team{font-size:13px}.sb-score{font-size:32px}.pm-cards{grid-template-columns:1fr}.pm-vs{display:none}.sb-team i{height:22px}}
+.scoreline .sb-team{font-size:18px}.scoreline .sb-score{font-size:44px;font-weight:800}.scoreline .sb-score em{font-size:28px}.scoreline .sb-team span{font-size:inherit}
+@media(max-width:590px){.scoreline .sb-team{font-size:13px}.scoreline .sb-score{font-size:32px}}
+.sb-team{flex-direction:row-reverse;justify-content:flex-start}.sb-team.right{flex-direction:row;justify-content:flex-start}
+:root[data-theme=light]{--gold:#8a6200}
+:root[data-theme=light] .cup-hero .eyebrow,:root[data-theme=light] .cup-hero p{color:var(--gold)}
+:root[data-theme=light] .cup-hero p{color:var(--muted)}
+.zoneprogress>div{border-color:var(--line)}.zoneprogress i{background:color-mix(in srgb,var(--accent-2) 22%,var(--surface))}

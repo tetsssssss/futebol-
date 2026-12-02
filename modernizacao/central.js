@@ -31,3 +31,15 @@ export function centralView(save,league,division,getTeam,{canPlay,nextGame}){
    <div class="card"><h3>Próximos jogos</h3>${d.next.length?`<ul class="agenda">${d.next.map(nextRow).join('')}</ul>`:'<p class="muted">Nenhum jogo pendente.</p>'}<h3 class="sub">Últimos resultados</h3>${d.last.length?`<ul class="agenda results">${d.last.map(lastRow).join('')}</ul>`:'<p class="muted">Ainda sem resultados.</p>'}</div>
   </div></section>`;
 }
+
+/** Painel pré-jogo: situação dos dois clubes na tabela e forma recente, só com dados reais do save. */
+export function prematchView(save,league,match,getTeam){
+ const table=leagueTable(league),fixtures=leagueFixtures(league);
+ const card=code=>{
+  const r=table.find(x=>x.code===code),t=getTeam(code);
+  const last=fixtures.filter(m=>m.played&&(m.home===code||m.away===code)).sort((a,b)=>(a.round||0)-(b.round||0)).slice(-5);
+  return `<div class="pm-card" style="--club:${esc(t.color||'#6ce3ae')}"><div class="pm-head">${crest(t)}<b>${esc(t.name)}</b></div><div class="pm-meta">${r?`<span><b>${r.position}º</b> lugar</span><span><b>${r.pts}</b> pts</span><span>${r.w}V ${r.d}E ${r.l}D</span>`:''}</div><div class="pm-form">${last.length?last.map(m=>pill(resultOf(m,code))).join(''):'<span class="muted">sem jogos disputados</span>'}</div></div>`;
+ };
+ const ref=match.round?` · ${esc(roundLabel(match))}`:'';
+ return `<div class="prematch"><div class="pm-title">Pré-jogo${ref}</div><div class="pm-cards">${card(match.home)}<span class="pm-vs">×</span>${card(match.away)}</div></div>`;
+}
