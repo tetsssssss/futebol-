@@ -26,3 +26,6 @@ Coletado em 02/12/2026 de **Wikidata** (dados abertos, CC0) e **Wikimedia Common
 
 ## ligas-30-opta-2026.json (novo)
 Registro das 30 ligas do PDF "30 Ligas — Fontes de elencos" (ranking Opta jul/2026): nome, país, nota Opta, temporada e link de consulta do Transfermarkt, todos com data de conferência 02/12/2026. **Não há jogadores, atributos nem retratos aqui** — o próprio PDF avisa que valor de mercado não é habilidade e que imagem pública não é licença. Etapas do PDF (piloto Premier League + Brasileirão + MLS; atributos por percentis com mínimo de minutos; retratos só com autorização; importação idempotente com snapshot) ficam para a fase "ligas, jogadores e retratos", depois do visual.
+
+## Decisão de uso (02/12/2026)
+Uso **pessoal**, sem publicação e sem compartilhamento com terceiros (declarado pelo usuário). Por isso, a conferência de licença dos retratos deixa de bloquear o trabalho: dá para baixar e usar fotos de fontes públicas localmente. Regra que continua valendo: **não publicar nem distribuir** o jogo com fotos/nomes reais (inclui ZIP/APK com retratos, repositório público e envio a outra pessoa). Se isso mudar, voltar ao caminho FIFPRO/retratos fictícios. Valor de mercado continua não sendo habilidade.
