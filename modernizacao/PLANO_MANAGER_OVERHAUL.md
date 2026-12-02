@@ -114,3 +114,6 @@ Aba Elenco > "Comparar formações": para cada formação, força média do melh
 
 ## Atualização 02/12/2026 (7) — E3: instrução por linha
 Seletor "Instrução por linha" na partida: defender/apoiar/atacar/padrão para toda a defesa, meio ou ataque (goleiro fora), com um aviso no relato. +1 teste (179), `qa/instrucao-linha-e2e.cjs`. ZIP/APK desta rodada **não** foram versionados (contêm dados reais; aguarda decisão sobre repositório privado). **E3 falta:** funções por jogador antes do jogo; posição no campo.
+
+## Atualização 02/12/2026 (8) — E3: função por jogador antes do jogo
+Aba Elenco: cada titular de linha tem seletor Função (padrão/defender/apoiar/atacar), guardado no save (`coachDuties`, campo novo e opcional; saves antigos seguem válidos) e aplicado ao iniciar a partida. Verificado: 10 seletores, persiste após recarregar, entra no relato ("Léo Ortiz: função atacar."). 179 testes. ZIP/APK entregues pelo chat.
