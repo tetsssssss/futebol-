@@ -14,7 +14,7 @@ export function centralData(save,league,division){
  return {table,me,zone,around,last:played.slice(-5).reverse(),next:upcoming.slice(0,5),total:table.length,division,
   aproveitamento:me&&me.played?Math.round(100*me.pts/(3*me.played)):null};
 }
-export function centralView(save,league,division,getTeam,{canPlay,nextGame}){
+export function centralView(save,league,division,getTeam,{canPlay,nextGame,resume=null}){
  const d=centralData(save,league,division),team=getTeam(save.team),me=d.me;
  const name=c=>esc(getTeam(c).name);
  const kpi=(label,value,sub='')=>`<div class="kpi"><small>${label}</small><strong>${value}</strong>${sub?`<em>${sub}</em>`:''}</div>`;
@@ -22,7 +22,7 @@ export function centralView(save,league,division,getTeam,{canPlay,nextGame}){
  const row=r=>`<tr class="${r.code===save.team?'mine':''} z-${esc(r.zone||'none')}"><td>${r.position}</td><td class="tl">${crest(getTeam(r.code))} ${name(r.code)}</td><td>${r.played}</td><td>${r.gd>0?'+':''}${r.gd}</td><td><b>${r.pts}</b></td></tr>`;
  const nextRow=m=>{const home=m.home===save.team,opp=home?m.away:m.home;return `<li><span class="when">${esc(roundLabel(m))}${m.date?` · ${esc(m.date.slice(5))}`:''}</span><span class="vs">${home?'em casa':'fora'} · ${crest(getTeam(opp))} ${name(opp)}</span></li>`};
  const lastRow=m=>{const r=resultOf(m,save.team),home=m.home===save.team,opp=home?m.away:m.home;return `<li>${pill(r)}<span class="vs">${home?'':'@ '}${name(opp)}</span><b>${m.hg} : ${m.ag}</b></li>`};
- const primary=nextGame?`<button class="btn primary big" data-action="play-next">▶ Continuar · jogar a partida</button>`:canPlay?`<button class="btn primary big" data-action="simulate-round">▶ Continuar · simular rodada</button>`:`<span class="muted">Sem partidas pendentes</span>`;
+ const primary=resume!==null?`<button class="btn primary big" data-action="tab-partida">▶ Retomar partida · ${resume}'</button>`:nextGame?`<button class="btn primary big" data-action="play-next">▶ Continuar · jogar a partida</button>`:canPlay?`<button class="btn primary big" data-action="simulate-round">▶ Continuar · simular rodada</button>`:`<span class="muted">Sem partidas pendentes</span>`;
  return `<section class="central" style="--club:${esc(team.color||'#6ce3ae')}">
   <div class="central-top"><div class="club-id">${crest(team)}<div><h2>${esc(team.name)}</h2><p>${DIV_NAME[division]||''} · ${esc(String(league.year))} · ${d.total} clubes</p></div></div><div class="central-cta">${primary}</div></div>
   <div class="kpis">${kpi('Classificação',me?`${me.position}º`:'–',d.zone?esc(d.zone.label):'')}${kpi('Pontos',me?me.pts:'–',me?`${me.played} ${me.played===1?'jogo':'jogos'} · ${me.w}V ${me.d}E ${me.l}D`:'')}${kpi('Aproveitamento',d.aproveitamento==null?'–':d.aproveitamento+'%',d.aproveitamento==null?'':'dos pontos possíveis')}${kpi('Saldo de gols',me?(me.gd>0?'+':'')+me.gd:'–',me?`${me.gf} pró · ${me.ga} contra`:'')}<div class="kpi"><small>Forma recente</small><strong>${form}</strong></div></div>

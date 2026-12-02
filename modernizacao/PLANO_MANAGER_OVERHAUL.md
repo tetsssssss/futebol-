@@ -92,3 +92,8 @@ Ordem ajustada: **J/K/D (sistema visual, HUD, Central) passam antes de E/F**, e 
 - **E0 — invariantes (`tests/invariants.test.js`):** em 60 partidas, placar = gols do relato, no gol ≤ finalizações, passes certos ≤ tentados, 7–11 em campo, ≤5 trocas, posse ≈ 100%, 90 min; resumo persistido soma o placar; determinismo por semente.
 **Também feito:** painel de **intervalo** (mesmos números do pós-jogo, some ao retomar) e auditoria automática de contraste (`qa/contraste-tema.cjs`: nenhum texto abaixo de 3:1 nas 7 abas, claro e escuro; corrigidos 2 casos). **Falta no visual:** caixa de entrada com eventos reais. **Próximo (E2):** confiabilidade da partida (retomar jogo salvo no meio, lesões/cartões no HUD).
 **Não testado:** aparelho Android real; desempenho do PlayCanvas em celular; backup entre abas simultâneas.
+
+## Atualização 02/12/2026 (3) — E2 parcial: confiabilidade da partida
+- **Retomar jogo salvo no meio:** já funcionava no motor (o relógio voltava ao mesmo minuto após recarregar), mas a tela caía na Central e o botão "Continuar" dava erro. Agora, ao recarregar com partida em andamento, o jogo abre em *Partida ao vivo* com aviso "retomada de onde parou (N')"; a Central mostra "Retomar partida · N'"; e `startOne` com jogo em curso só abre a partida (sem erro). Verificado no navegador: 13:56 antes e depois de recarregar.
+- **Alertas do elenco no HUD:** expulsos, lesionados, amarelos (risco de expulsão) e cansaço ≥75%, ordenados por gravidade, direto do estado da partida (+1 teste; total 176).
+- **Falta em E2:** pausa tática automática em lesão/expulsão; teste de retomada no meio com tática alterada; reforçar o aviso de "dois cartões amarelos".

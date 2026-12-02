@@ -111,3 +111,7 @@ input[type=range]{accent-color:var(--accent)}
 .zoneprogress>div{border-color:var(--line)}.zoneprogress i{background:color-mix(in srgb,var(--accent-2) 22%,var(--surface))}
 .stat em{color:var(--muted)}
 .form-pill.L{background:#c62828;color:#fff}.form-pill.W{background:#1b7a3a;color:#fff}
+/* ---- alertas do elenco na partida ---- */
+.alerts{display:grid;gap:6px}.alert{display:grid;grid-template-columns:10px 1fr;gap:2px 8px;align-items:center;font-size:12px;padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.alert i{width:10px;height:14px;border-radius:2px;background:var(--muted);grid-row:1/3}.alert.yellow i{background:#f5c518}.alert.red i{background:#e53935}.alert.injury i{background:var(--danger);border-radius:50%;height:10px}.alert.tired i{background:var(--warn);border-radius:50%;height:10px}
+.alert span{color:var(--muted);font-size:11px}
