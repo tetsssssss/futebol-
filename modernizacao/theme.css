@@ -119,3 +119,4 @@ input[type=range]{accent-color:var(--accent)}
 .xi-report{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}.xi-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}.xi-cell small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em}.xi-cell strong{font-size:20px}
 .xi-warn{margin:6px 0 12px;padding:8px 12px 8px 28px;border-radius:10px;background:color-mix(in srgb,var(--warn) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);font-size:12px;line-height:1.7}
 @media(max-width:700px){.xi-report{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.xi-compare{margin:0 0 12px;font-size:12px}.xi-compare summary{cursor:pointer;color:var(--accent-2);padding:6px 0}.xi-forms small{color:var(--muted);margin-left:6px}

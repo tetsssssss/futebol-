@@ -108,3 +108,6 @@ Ordem ajustada: **J/K/D (sistema visual, HUD, Central) passam antes de E/F**, e 
 - **Resumo da escalação** na aba Elenco (`treinador/lineup.js`): força do XI, goleiro/defesa/meio/ataque, condição média e avisos (≠11, sem goleiro, indisponível, cansado ≥35%). Atualiza ao trocar titulares. Só usa dados que o save já tem. +1 teste (177) e `qa/escalacao-e2e.cjs`.
 - **PDF "30 Ligas":** transcrito para `dados/ligas-30-opta-2026.json` (30 competições, nota Opta jul/2026, temporada, link Transfermarkt). Sem jogadores/atributos/retratos: o PDF os exclui de propósito. Segue para a fase de dados (piloto Premier League + Brasileirão + MLS).
 **E3 falta:** funções por jogador, instruções por linha, comparação de formações e escolha por posição no campo.
+
+## Atualização 02/12/2026 (6) — E3: comparação de formações
+Aba Elenco > "Comparar formações": para cada formação, força média do melhor XI disponível (sem lesionados/suspensos) e quantos jogadores ficam fora de posição, com a mesma regra de encaixe do motor (`buildSquad`). Exemplo no save novo: 4-2-3-1 = 78 (0 fora), 4-3-3 = 77, 3-5-2 = 76, 4-4-2 = 75 (2 fora). É estimativa por overall, não previsão de resultado. 178 testes. **E3 falta:** funções por jogador, instruções por linha, escolha por posição no campo.
