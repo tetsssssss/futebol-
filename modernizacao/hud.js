@@ -34,7 +34,7 @@ export function postmatch(box,m,teams){
  box.hidden=false;
  box.innerHTML=`<h3>${half?'Intervalo':'Fim de jogo'} · ${esc(teams[0].short||teams[0].name)} ${m.score[0]} × ${m.score[1]} ${esc(teams[1].short||teams[1].name)}</h3><div class="pm-goals"><p><b>${esc(teams[0].short||teams[0].name)}</b> ${goals[0]}</p><p><b>${esc(teams[1].short||teams[1].name)}</b> ${goals[1]}</p></div>${bar('Posse de bola',poss[0],poss[1],x=>x+'%')}${bar('Finalizações',st.shots[0],st.shots[1])}${bar('No gol',st.onTarget[0],st.onTarget[1])}${bar('Gols esperados (xG)',r1(st.xG[0]),r1(st.xG[1]),x=>x.toFixed(1))}${bar('Passes certos',st.completedPasses[0],st.completedPasses[1])}${bar('Faltas',st.fouls[0],st.fouls[1])}`;
 }
-export function createHUD(container,m,teams,side,isRunning){const get=id=>container.querySelector('#'+id);let clipSignature='',eventId=-1,rosterSignature='',shootoutSeenAt=null;
+export function createHUD(container,m,teams,side,isRunning){const get=id=>container.querySelector('#'+id);let attention='',clipSignature='',eventId=-1,rosterSignature='',shootoutSeenAt=null;
  function shootoutView(){
   const box=get('shootout');if(!box)return null;
   if(!m.shootout?.length){box.hidden=true;shootoutSeenAt=null;return null}
@@ -46,10 +46,12 @@ export function createHUD(container,m,teams,side,isRunning){const get=id=>contai
  }
  function hud(){const soTally=shootoutView();get('live-score').innerHTML=scoreboard(m,teams,soTally);if(m.tick>0&&get('prematch'))get('prematch').hidden=true;get('postmatch')&&postmatch(get('postmatch'),m,teams);const al=get('squad-alerts');if(al){const rows=squadAlerts(m,side);al.innerHTML=rows.length?rows.slice(0,8).map(r=>`<div class="alert ${r.k}"><i></i><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div>`).join(''):'<p class="muted">Sem cartões, lesões ou cansaço crítico.</p>'}container.querySelector('[data-view="play"]').textContent=isRunning()?'⏸ Pausar':'▶ Continuar';get('register-result').hidden=!m.finished;get('live-stats').innerHTML=[['Finalizações','shots'],['No gol','onTarget'],['Passes certos','completedPasses'],['Passes tentados','passes'],['Defesas','saves'],['Faltas','fouls'],['Escanteios','corners'],['Amarelos','yellow'],['Vermelhos','red']].map(([label,key])=>`<span>${label}: <b>${m.stats[key].join(' × ')}</b></span>`).join('')+`<span>Posse: <b>${Math.round(100*m.stats.possession[0]/(m.tick||1))}% × ${Math.round(100*m.stats.possession[1]/(m.tick||1))}%</b></span>`;
  if(eventId!==m.eventSequence){eventId=m.eventSequence;const notable=m.events.filter(e=>!['pass','dribble','restart'].includes(e.type)).at(-1);if(notable){get('live-event').textContent=notable.minute+"' · "+notable.text;get('live-event').dataset.type=notable.type}get('live-feed').innerHTML=m.events.slice(-20).reverse().map(e=>`<div><b>${e.minute}'</b> ${esc(e.text)}</div>`).join('')}
+if(attention){get('live-event').textContent=attention;get('live-event').dataset.type='alert'}
  const signature=m.squads[side].playing.map(p=>p.id+':'+p.dismissed).join('|')+m.squads[side].subs;if(signature!==rosterSignature){rosterSignature=signature;get('view-out').innerHTML=options(m.squads[side].playing.filter(p=>!p.dismissed).map(p=>[esc(p.id),esc(p.name+' · '+p.role)]),'');get('view-in').innerHTML=options(m.squads[side].bench.map(p=>[esc(p.id),esc(p.name+' · '+p.position)]),'');get('sub-title').textContent=`Substituições (${m.squads[side].subs}/5)`}
  const sig=m.replay.clips.map(c=>c.eventId).join(',');if(sig!==clipSignature){clipSignature=sig;get('view-replay').innerHTML=m.replay.clips.map((c,i)=>`<option value="${i}">${Math.floor(c.at/6)}' · ${esc(c.label)}</option>`).join('')||'<option value="">Aguardando lances</option>';get('view-replay').value=String(m.replay.clips.length-1)}
  get('tactic-status').textContent=`Pressão ${m.tactics[side].pressing} · Ritmo ${m.tactics[side].tempo} · Desgaste médio ${Math.round(m.squads[side].playing.reduce((n,p)=>n+p.fatigue,0)/11)}%`;
  const shape=teamShape(m,side);get('shape-status').textContent=`Em campo agora: bloco de ${Math.round(shape.length*1.05)} m · largura ${Math.round(shape.width*.68)} m · última linha a ${Math.round(shape.line*1.05)} m do próprio gol`;
  }
 
+hud.setAttention=t=>{attention=t||'';hud()};
 return hud;}

@@ -1,6 +1,6 @@
 --- a/treinador/hud.js
 +++ b/treinador/hud.js
-@@ -1,25 +1,55 @@
+@@ -1,25 +1,57 @@
  import {SHAPES} from './match-state.js';
 -import {teamShape} from './movement.js';
 -const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,7 +56,7 @@
 + box.hidden=false;
 + box.innerHTML=`<h3>${half?'Intervalo':'Fim de jogo'} · ${esc(teams[0].short||teams[0].name)} ${m.score[0]} × ${m.score[1]} ${esc(teams[1].short||teams[1].name)}</h3><div class="pm-goals"><p><b>${esc(teams[0].short||teams[0].name)}</b> ${goals[0]}</p><p><b>${esc(teams[1].short||teams[1].name)}</b> ${goals[1]}</p></div>${bar('Posse de bola',poss[0],poss[1],x=>x+'%')}${bar('Finalizações',st.shots[0],st.shots[1])}${bar('No gol',st.onTarget[0],st.onTarget[1])}${bar('Gols esperados (xG)',r1(st.xG[0]),r1(st.xG[1]),x=>x.toFixed(1))}${bar('Passes certos',st.completedPasses[0],st.completedPasses[1])}${bar('Faltas',st.fouls[0],st.fouls[1])}`;
 +}
-+export function createHUD(container,m,teams,side,isRunning){const get=id=>container.querySelector('#'+id);let clipSignature='',eventId=-1,rosterSignature='',shootoutSeenAt=null;
++export function createHUD(container,m,teams,side,isRunning){const get=id=>container.querySelector('#'+id);let attention='',clipSignature='',eventId=-1,rosterSignature='',shootoutSeenAt=null;
 + function shootoutView(){
 +  const box=get('shootout');if(!box)return null;
 +  if(!m.shootout?.length){box.hidden=true;shootoutSeenAt=null;return null}
@@ -68,6 +68,7 @@
 + }
 + function hud(){const soTally=shootoutView();get('live-score').innerHTML=scoreboard(m,teams,soTally);if(m.tick>0&&get('prematch'))get('prematch').hidden=true;get('postmatch')&&postmatch(get('postmatch'),m,teams);const al=get('squad-alerts');if(al){const rows=squadAlerts(m,side);al.innerHTML=rows.length?rows.slice(0,8).map(r=>`<div class="alert ${r.k}"><i></i><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div>`).join(''):'<p class="muted">Sem cartões, lesões ou cansaço crítico.</p>'}container.querySelector('[data-view="play"]').textContent=isRunning()?'⏸ Pausar':'▶ Continuar';get('register-result').hidden=!m.finished;get('live-stats').innerHTML=[['Finalizações','shots'],['No gol','onTarget'],['Passes certos','completedPasses'],['Passes tentados','passes'],['Defesas','saves'],['Faltas','fouls'],['Escanteios','corners'],['Amarelos','yellow'],['Vermelhos','red']].map(([label,key])=>`<span>${label}: <b>${m.stats[key].join(' × ')}</b></span>`).join('')+`<span>Posse: <b>${Math.round(100*m.stats.possession[0]/(m.tick||1))}% × ${Math.round(100*m.stats.possession[1]/(m.tick||1))}%</b></span>`;
 + if(eventId!==m.eventSequence){eventId=m.eventSequence;const notable=m.events.filter(e=>!['pass','dribble','restart'].includes(e.type)).at(-1);if(notable){get('live-event').textContent=notable.minute+"' · "+notable.text;get('live-event').dataset.type=notable.type}get('live-feed').innerHTML=m.events.slice(-20).reverse().map(e=>`<div><b>${e.minute}'</b> ${esc(e.text)}</div>`).join('')}
++if(attention){get('live-event').textContent=attention;get('live-event').dataset.type='alert'}
 + const signature=m.squads[side].playing.map(p=>p.id+':'+p.dismissed).join('|')+m.squads[side].subs;if(signature!==rosterSignature){rosterSignature=signature;get('view-out').innerHTML=options(m.squads[side].playing.filter(p=>!p.dismissed).map(p=>[esc(p.id),esc(p.name+' · '+p.role)]),'');get('view-in').innerHTML=options(m.squads[side].bench.map(p=>[esc(p.id),esc(p.name+' · '+p.position)]),'');get('sub-title').textContent=`Substituições (${m.squads[side].subs}/5)`}
 + const sig=m.replay.clips.map(c=>c.eventId).join(',');if(sig!==clipSignature){clipSignature=sig;get('view-replay').innerHTML=m.replay.clips.map((c,i)=>`<option value="${i}">${Math.floor(c.at/6)}' · ${esc(c.label)}</option>`).join('')||'<option value="">Aguardando lances</option>';get('view-replay').value=String(m.replay.clips.length-1)}
   get('tactic-status').textContent=`Pressão ${m.tactics[side].pressing} · Ritmo ${m.tactics[side].tempo} · Desgaste médio ${Math.round(m.squads[side].playing.reduce((n,p)=>n+p.fatigue,0)/11)}%`;
@@ -78,10 +79,11 @@
 + const shape=teamShape(m,side);get('shape-status').textContent=`Em campo agora: bloco de ${Math.round(shape.length*1.05)} m · largura ${Math.round(shape.width*.68)} m · última linha a ${Math.round(shape.line*1.05)} m do próprio gol`;
 + }
 +
++hud.setAttention=t=>{attention=t||'';hud()};
 +return hud;}
 --- a/treinador/theme.css
 +++ b/treinador/theme.css
-@@ -42,3 +42,76 @@
+@@ -42,3 +42,77 @@
  @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
  @media(max-width:980px){.central-grid{grid-template-columns:1fr}}
  @media(max-width:590px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:23px}.central-top{padding:14px}.btn.big{width:100%}.club-id h2{font-size:18px}.agenda .when{min-width:70px}}
@@ -158,6 +160,7 @@
 +.alerts{display:grid;gap:6px}.alert{display:grid;grid-template-columns:10px 1fr;gap:2px 8px;align-items:center;font-size:12px;padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
 +.alert i{width:10px;height:14px;border-radius:2px;background:var(--muted);grid-row:1/3}.alert.yellow i{background:#f5c518}.alert.red i{background:#e53935}.alert.injury i{background:var(--danger);border-radius:50%;height:10px}.alert.tired i{background:var(--warn);border-radius:50%;height:10px}
 +.alert span{color:var(--muted);font-size:11px}
++.live-event[data-type=alert]{background:color-mix(in srgb,var(--danger) 16%,var(--surface));border-color:var(--danger);font-weight:700}
 --- a/treinador/app.js
 +++ b/treinador/app.js
 @@ -1,9 +1,9 @@
@@ -267,3 +270,19 @@
 +export const BACKUP_KEYS=['backup-new',...Array.from({length:BACKUP_SLOTS},(_,i)=>'backup-'+i)];
 +export async function listBackups(){const db=await open();return Promise.all(BACKUP_KEYS.map(key=>new Promise(resolve=>{const r=db.transaction('worlds').objectStore('worlds').get(key);r.onsuccess=()=>{const v=r.result;resolve(v?.save?{key,label:v.label||'Backup',revision:v.revision,at:v.savedAt||v.updatedAt,mode:v.save.mode,team:v.save.team,season:v.save.league?.year||v.save.season||null}:null)};r.onerror=()=>resolve(null)}))).then(l=>l.filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0)))}
 +export async function loadBackup(key){if(!BACKUP_KEYS.includes(key))throw Error('Backup desconhecido');const db=await open();return new Promise((resolve,reject)=>{const r=db.transaction('worlds').objectStore('worlds').get(key);r.onsuccess=()=>r.result?.save?resolve(r.result.save):reject(Error('Backup vazio'));r.onerror=()=>reject(r.error)})}
+--- a/treinador/viewer.js
++++ b/treinador/viewer.js
+@@ -25,9 +25,11 @@
+  const labels=()=>Object.fromEntries(m.squads.flatMap(s=>[...s.playing,...s.bench]).map(p=>[p.id,p]));
+  function sync(){previous=current=captureView(m);accumulator=0;hud();}
+  function persist(){onSave();lastSave=performance.now()}
+- function step(){previous=current;tickMatch(m);current=captureView(m);if(m.finished||m.pauseSuggested)running=false;}
++ let seenEvent=m.events.at(-1)?.id??-1;
++ function attentionEvent(){let found=null;for(const e of m.events){if(e.id<=seenEvent)continue;seenEvent=e.id;if(e.side===side&&(e.type==='injury'||(e.type==='card'&&e.color==='red')))found=e}return found}
++ function step(){previous=current;tickMatch(m);current=captureView(m);const a=attentionEvent();if(a&&running){running=false;hud.setAttention('⏸ Pausa: '+a.text.replace(/\.?$/,'.')+' Ajuste tática ou substituição e clique em Continuar.')}if(m.finished||m.pauseSuggested)running=false;}
+  function frame(now){if(destroyed)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(replay){replayTime=Math.min(replay.frames.at(-1).time,replayTime+dt);renderer.draw(replayView(replay,replayTime,replay.labels||labels()),true);get('view-seek').value=String(1000*(replayTime-replay.frames[0].time)/(replay.frames.at(-1).time-replay.frames[0].time||1));}else{if(running){accumulator+=dt*speed;while(accumulator>=TICK_SECONDS&&running){accumulator-=TICK_SECONDS;step()}if(now-lastSave>2500||!running)persist()}renderer.draw(running?blendViews(previous,current,accumulator/TICK_SECONDS):current)}if(now-lastHud>250){hud();lastHud=now}raf=requestAnimationFrame(frame)}
+- function click(e){const action=e.target.closest('[data-view]')?.dataset.view;if(!action)return;try{if(action==='play'){replay=null;m.pauseSuggested=false;running=!running&&!m.finished;last=performance.now();persist()}if(['minute','highlight','finish'].includes(action)){running=false;replay=null;m.pauseSuggested=false;const limit=action==='finish'?3600:action==='minute'?Math.min(3600,m.tick+30):Math.min(3600,m.tick+300);const seq=m.eventSequence;while(!m.finished&&m.tick<limit){tickMatch(m);if(action!=='finish'&&(m.pauseSuggested||action==='highlight'&&m.events.some(e=>e.id>seq&&highlightTypes.has(e.type))))break}sync();persist()}if(action==='sub'){makeSubstitution(m,side,get('view-out').value,get('view-in').value);sync();persist()}if(action==='replay'){const clip=m.replay.clips[Number(get('view-replay').value)];if(!clip?.frames.length)return;running=false;replay=clip;replayTime=clip.frames[0].time;get('replay-status').textContent='REPLAY · '+clip.label;persist()}if(action==='return'){replay=null;get('replay-status').textContent='Ao vivo · partida pausada. Clique em Continuar.';sync()}hud()}catch(e){onError(e)}}
++ function click(e){const action=e.target.closest('[data-view]')?.dataset.view;if(!action)return;try{if(action==='play'){replay=null;m.pauseSuggested=false;hud.setAttention('');running=!running&&!m.finished;last=performance.now();persist()}if(['minute','highlight','finish'].includes(action)){running=false;replay=null;m.pauseSuggested=false;const limit=action==='finish'?3600:action==='minute'?Math.min(3600,m.tick+30):Math.min(3600,m.tick+300);const seq=m.eventSequence;while(!m.finished&&m.tick<limit){tickMatch(m);if(action!=='finish'&&(m.pauseSuggested||action==='highlight'&&m.events.some(e=>e.id>seq&&highlightTypes.has(e.type))))break}sync();persist()}if(action==='sub'){makeSubstitution(m,side,get('view-out').value,get('view-in').value);sync();persist()}if(action==='replay'){const clip=m.replay.clips[Number(get('view-replay').value)];if(!clip?.frames.length)return;running=false;replay=clip;replayTime=clip.frames[0].time;get('replay-status').textContent='REPLAY · '+clip.label;persist()}if(action==='return'){replay=null;get('replay-status').textContent='Ao vivo · partida pausada. Clique em Continuar.';sync()}hud()}catch(e){onError(e)}}
+  function change(e){const id=e.target.id,val=e.target.value;try{if(id==='view-mode'){visualPreferences=writeMatchVisualPreferences(undefined,visualPreferences,{visual:val});setVisual(val);return}if(id==='view-speed')speed=Number(val);if(id==='view-camera'){renderer.camera.mode=val;visualPreferences=writeMatchVisualPreferences(undefined,visualPreferences,{camera:val})}if(id==='view-zoom'){renderer.camera.requestedZoom=Number(val);visualPreferences=writeMatchVisualPreferences(undefined,visualPreferences,{zoom:Number(val)})}if(id==='view-focus')renderer.camera.autoFocus=e.target.checked;if(id==='view-names'){renderer.options.names=e.target.checked;visualPreferences=writeMatchVisualPreferences(undefined,visualPreferences,{names:e.target.checked})}if(applyCoachControl(m,side,id,val)){sync();persist()}if(id==='view-seek'&&replay)replayTime=replay.frames[0].time+(replay.frames.at(-1).time-replay.frames[0].time)*Number(val)/1000;}catch(e){onError(e)}}
+  function select(e){const box=e.currentTarget.getBoundingClientRect(),hit=renderer.hit(e.clientX-box.left,e.clientY-box.top);if(hit){renderer.options.selected=hit.id;const p=m.squads[hit.side].playing.find(p=>p.id===hit.id);get('selected-player').textContent=`${p.name} · ${p.role} · desgaste ${Math.round(p.fatigue)}%`;if(hit.side===side){get('view-out').value=hit.id;const duty=get('view-duty');if(duty){duty.disabled=p.role==='GK';duty.innerHTML=p.role==='GK'?'<option value="">Goleiro não recebe função de linha</option>':[['default','Padrão'],['attack','Atacar'],['support','Apoiar'],['defend','Defender']].map(([v,n])=>`<option value="${esc(p.id)}|${v}" ${v===(p.duty||'default')?'selected':''}>${n}</option>`).join('')}}}}
+  function visibility(){if(document.hidden){running=false;persist();hud()}}

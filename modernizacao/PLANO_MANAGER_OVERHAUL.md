@@ -97,3 +97,9 @@ Ordem ajustada: **J/K/D (sistema visual, HUD, Central) passam antes de E/F**, e 
 - **Retomar jogo salvo no meio:** já funcionava no motor (o relógio voltava ao mesmo minuto após recarregar), mas a tela caía na Central e o botão "Continuar" dava erro. Agora, ao recarregar com partida em andamento, o jogo abre em *Partida ao vivo* com aviso "retomada de onde parou (N')"; a Central mostra "Retomar partida · N'"; e `startOne` com jogo em curso só abre a partida (sem erro). Verificado no navegador: 13:56 antes e depois de recarregar.
 - **Alertas do elenco no HUD:** expulsos, lesionados, amarelos (risco de expulsão) e cansaço ≥75%, ordenados por gravidade, direto do estado da partida (+1 teste; total 176).
 - **Falta em E2:** pausa tática automática em lesão/expulsão; teste de retomada no meio com tática alterada; reforçar o aviso de "dois cartões amarelos".
+
+## Atualização 02/12/2026 (4) — E2 concluído
+- **Pausa automática** quando seu time tem expulsão ou lesão: o jogo para, a faixa de evento fica vermelha ("⏸ Pausa: Cartão vermelho para … Ajuste tática ou substituição e clique em Continuar"). Só no modo "Continuar" (simular até o fim não para). Verificado no navegador: pausou aos 18:52 numa expulsão e retomou ao clicar.
+- **Retomada com tática alterada:** formação 4-3-3, mentalidade ofensiva e pressão 88 voltam idênticas após recarregar (relógio 08:00 igual). Scripts de navegador em `modernizacao/*-e2e.cjs` (precisam do servidor em 127.0.0.1:4173).
+- Amarelo: o aviso "risco de expulsão" fica no painel de alertas do elenco. Testes: 176 passando.
+**Próximo: E3** (formação/funções/escalação com impacto visível na Central e na tática).
