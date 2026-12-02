@@ -103,3 +103,8 @@ Ordem ajustada: **J/K/D (sistema visual, HUD, Central) passam antes de E/F**, e 
 - **Retomada com tática alterada:** formação 4-3-3, mentalidade ofensiva e pressão 88 voltam idênticas após recarregar (relógio 08:00 igual). Scripts de navegador em `modernizacao/*-e2e.cjs` (precisam do servidor em 127.0.0.1:4173).
 - Amarelo: o aviso "risco de expulsão" fica no painel de alertas do elenco. Testes: 176 passando.
 **Próximo: E3** (formação/funções/escalação com impacto visível na Central e na tática).
+
+## Atualização 02/12/2026 (5) — E3 (primeira fatia) + PDF das 30 ligas
+- **Resumo da escalação** na aba Elenco (`treinador/lineup.js`): força do XI, goleiro/defesa/meio/ataque, condição média e avisos (≠11, sem goleiro, indisponível, cansado ≥35%). Atualiza ao trocar titulares. Só usa dados que o save já tem. +1 teste (177) e `qa/escalacao-e2e.cjs`.
+- **PDF "30 Ligas":** transcrito para `dados/ligas-30-opta-2026.json` (30 competições, nota Opta jul/2026, temporada, link Transfermarkt). Sem jogadores/atributos/retratos: o PDF os exclui de propósito. Segue para a fase de dados (piloto Premier League + Brasileirão + MLS).
+**E3 falta:** funções por jogador, instruções por linha, comparação de formações e escolha por posição no campo.
