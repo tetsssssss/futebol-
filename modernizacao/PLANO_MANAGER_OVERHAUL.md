@@ -80,3 +80,6 @@ Modo "demitido → desempregado" com ofertas de clubes por reputação · replay
 1. O núcleo é o **Modo Treinador** (Brasileirão + Copa), e o Manager original (`src/`) só fornece ideias? *Suponho que sim.*
 2. Para contratos/salários/valores, aceita **estimativas rotuladas** em vez de dados reais? *Suponho que sim.*
 3. A ordem "proteger save → partida → central/tática → mercado" serve, ou prefere visual primeiro? *Suponho a ordem acima.*
+
+## Atualização 02/12/2026 — visual sobe na fila (decisão do usuário)
+Ordem ajustada: **J/K/D (sistema visual, HUD, Central) passam antes de E/F**, e a coleta/ajuste de ligas, jogadores e retratos fica para depois do visual. Feito nesta rodada (patch `006`): tokens de cor (grafite, azul-petróleo, verde-lima, cor do clube), tema escuro/claro opcional (botão na barra lateral, preferência guardada só como conveniência) e **Central da carreira** do Brasileirão com dados reais do save (classificação e zona, pontos, aproveitamento, saldo, forma, tabela ao redor, próximos jogos, últimos resultados, botão Continuar). Testado em 1440 e 390 px, tema escuro e claro, sem erro de página; 170 testes passam (3 novos). **Falta:** aplicar o tema às demais telas (calendário, elenco, partida: ainda usam as cores antigas, só parcialmente cobertas), HUD pré/pós-jogo, Central para Copa/Eliminatórias, caixa de entrada.

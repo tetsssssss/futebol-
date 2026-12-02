@@ -1,0 +1,44 @@
+/* Sistema visual v0.16 — grafite, azul-petróleo e verde-lima. Camada por cima de style.css (reversível: remova o <link>). */
+:root{--bg:#0a1118;--surface:#111d27;--surface-2:#162634;--line:#26394a;--text:#eaf4f2;--muted:#93aab3;--accent:#b4f03c;--accent-ink:#10200a;--accent-2:#2fd3a5;--danger:#ff6b6b;--warn:#ffc15a;--ok:#4ade80;--radius:14px;--club:#2fd3a5}
+:root[data-theme=light]{--bg:#eef3f4;--surface:#ffffff;--surface-2:#f1f6f7;--line:#cfdadd;--text:#12202a;--muted:#4f6670;--accent:#3f7d00;--accent-ink:#ffffff;--accent-2:#007a62;--danger:#c62828;--warn:#8a5a00;--ok:#1b7a3a}
+body{background:var(--bg);color:var(--text)}
+.sidebar{background:var(--surface);border-right-color:var(--line)}
+.nav{color:var(--muted)}.nav.on,.nav:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.logo{color:var(--accent)}.logo b{color:var(--text)}
+.panel,.stat{background:var(--surface);border-color:var(--line)}
+.btn,.smallbtn{background:var(--surface-2);border-color:var(--line);color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.muted,.head p,.stat small{color:var(--muted)}
+.eyebrow,.sidetitle{color:var(--accent-2)}.status{color:var(--accent-2)}
+select{background:var(--surface-2);color:var(--text);border-color:var(--line)}
+.caveat{background:color-mix(in srgb,var(--warn) 14%,var(--surface));border-color:color-mix(in srgb,var(--warn) 55%,transparent);color:var(--text)}
+.notice{background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-color:color-mix(in srgb,var(--ok) 50%,transparent);color:var(--text)}
+.inner,.squaditem{background:var(--surface-2);border-color:var(--line)}
+th,td{border-bottom-color:var(--line)}th{color:var(--muted)}.mine{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.footer{border-top-color:var(--line);color:var(--muted)}.side-bottom{color:var(--muted)}.side-bottom a,.footer a,.footer button{color:var(--accent-2)}
+.theme-toggle{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;text-align:left;font-size:12px}
+.theme-toggle:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- Central da carreira ---- */
+.central{display:grid;gap:14px;margin-bottom:18px;--clubsoft:color-mix(in srgb,var(--club) 18%,var(--surface))}
+.central-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:linear-gradient(120deg,var(--clubsoft),var(--surface) 70%);border:1px solid var(--line);border-left:5px solid var(--club)}
+.club-id{display:flex;align-items:center;gap:14px;min-width:0}.club-id .crest{transform:scale(1.5);margin:0 10px 0 6px}
+.club-id h2{margin:0;font-size:22px;letter-spacing:-.5px}.club-id p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.btn.big{padding:13px 20px;font-size:14px;min-height:46px;border-radius:11px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:grid;gap:4px;align-content:start;min-width:0}
+.kpi small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.kpi strong{font-size:28px;line-height:1.1;color:var(--text)}.kpi em{font-style:normal;color:var(--muted);font-size:12px;line-height:1.35}
+.form-row{display:inline-flex;gap:5px}.form-pill{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-style:normal;font-size:12px;font-weight:800;color:#07140c}
+.form-pill.W{background:var(--ok)}.form-pill.D{background:#c8d3d8}.form-pill.L{background:var(--danger);color:#fff}
+.central-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.card h3{margin:0 0 10px;font-size:14px;letter-spacing:.2px}.card h3.sub{margin-top:18px}
+table.mini{width:100%;border-collapse:collapse}table.mini th,table.mini td{padding:7px 8px;font-size:12.5px;text-align:right}table.mini .tl{text-align:left}
+table.mini tr.mine{background:color-mix(in srgb,var(--club) 22%,transparent);font-weight:700}
+table.mini tr.z-continental td:first-child,table.mini tr.z-promotion td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+table.mini tr.z-relegation td:first-child{box-shadow:inset 3px 0 0 var(--danger)}table.mini tr.z-secondary td:first-child,table.mini tr.z-playoff td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:7px}.agenda li{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.agenda .when{color:var(--muted);font-size:11px;min-width:92px}.agenda .vs{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agenda.results b{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.central-grid{grid-template-columns:1fr}}
+@media(max-width:590px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:23px}.central-top{padding:14px}.btn.big{width:100%}.club-id h2{font-size:18px}.agenda .when{min-width:70px}}

@@ -1,6 +1,6 @@
 # APK do Football Universe (Modo Treinador) — build de teste
 
-`FootballUniverse-treinador-debug.apk` (24,9 MB, SHA-256 `21052f387f60f7b0ae949a69377098ba849b102b9974da7925d639bbf1330ab3`).
+`FootballUniverse-treinador-debug.apk` (24,9 MB, SHA-256 `c7d5636a17918d61130ebcc4e11e8de7c46d699c0a130ab190f8439609a6e692`).
 
 ## O que é
 Casca Android mínima (um `WebView`) que embute o código-fonte do jogo (`treinador/`, `copa/`, `src/`, `data/`, `assets/`, `architecture/`) e o serve numa origem https virtual (`appassets.footballuniverse.local`), sem servidor e sem rede. Abre em `treinador/index.html`. Os saves usam o IndexedDB do WebView. A CDN do Babylon (2.5D) só carrega com internet; sem ela o jogo cai no campo 2D.
